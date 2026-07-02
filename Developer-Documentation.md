@@ -19,7 +19,7 @@ The current front-end of Tachyon is written in KnockoutJS and communicates with 
 ## General information
 
 Plugins extend the functionality of Tachyon. Administrators of a Tachyon installation can activate extensions by entering in the Admin Panel of Tachyon -> menu "Extensions" and checking the checkbox "Enable extensions". \
-On the same menu you can find a list of plugins available for installation. This list points to the official [plugin repository of Tachyon](https://snappymail.eu/repository/). The source code of these plugins can be found [here](https://github.com/kimusan/Tachyon/tree/master/plugins). \
+On the same menu you can find a list of plugins available for installation. The source code of these plugins can be found [here](https://github.com/kimusan/Tachyon/tree/master/plugins). \
 The source code of installed extensions is placed on your webserver inside the Tachyon folder under `_data_/_default_/plugins/`. Therefore you can also install "non official" extensions or plugins in development by copying their code into a subfolder of this folder; keep in mind to set the correct access rights on these new files.
 
 ## How Tachyon initializes the plugins
@@ -44,7 +44,7 @@ Your plugin class inside the `index.php` of your plugin first should declare som
 	const
 		NAME     = 'Avatars',
 		AUTHOR   = 'Tachyon',
-		URL      = 'https://snappymail.eu/',
+		URL      = 'https://github.com/kimusan/Tachyon',
 		VERSION  = '1.5',
 		RELEASE  = '2022-12-15',
 		REQUIRED = '2.23.0',

@@ -46,8 +46,8 @@ It is advised to always have OpenSSL and Sodium installed.
 # Go to the directory where you want to install into
 cd /var/www/webmail/tachyon
 # Download and extract
-wget https://snappymail.eu/repository/latest.tar.gz
-tar -xzf latest.tar.gz
+wget https://github.com/kimusan/Tachyon/releases/latest/download/tachyon-latest.tar.gz
+tar -xzf tachyon-latest.tar.gz
 # Set permissions
 find /var/www/webmail/tachyon -type d -exec chmod 755 {} \;
 find /var/www/webmail/tachyon -type f -exec chmod 644 {} \;
@@ -102,7 +102,6 @@ define('APP_DATA_FOLDER_PATH', '/var/lib/tachyon/');
 The GPG key to verify a package can be found at several places:
 * https://keyserver.ubuntu.com Hockeypuck OpenPGP keyserver
 https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x1016e47079145542f8ba133548208ba13290f3eb
-* https://snappymail.eu/repository/deb/48208BA13290F3EB.asc
 * https://github.com/kimusan/Tachyon/blob/master/build/Tachyon.asc
 
 # Upgrade
@@ -131,6 +130,18 @@ For domain name files, the .INI file format has been upgraded to JSON, but compa
 
 [Reference Issue](https://github.com/kimusan/Tachyon/issues/271)
 
+# Migration/Upgrade from SnappyMail
+
+Tachyon is a drop-in replacement for SnappyMail. The data directory and configuration files are fully compatible.
+
+1. Backup your SnappyMail directory and the `data/` folder.
+2. Extract the latest Tachyon release over your SnappyMail installation, overwriting files. The `data/` directory is not touched.
+3. Delete the old `snappymail/` directory once you have confirmed Tachyon is working:
+   ```sh
+   rm -rf /var/www/webmail/snappymail
+   ```
+4. Plugins written for SnappyMail are compatible with Tachyon. Third-party plugins using the `RainLoop\` namespace will continue to work via the compatibility alias built into Tachyon.
+
 # Integrations
 
 ## Email providers
@@ -144,17 +155,10 @@ https://aur.archlinux.org/packages/tachyon
 
 ## Debian / Devuan
 
-The repository is at https://snappymail.eu/repository/deb/
-
-To use it, do:
-1. `mkdir -p /usr/share/keyrings/`
-2. `wget -O- https://snappymail.eu/repository/deb/48208BA13290F3EB.asc | gpg --dearmor > /usr/share/keyrings/tachyon.gpg`
-3. Create `cat /etc/apt/sources.list.d/tachyon.list` with following line.
+Download the `.deb` package from the [releases page](https://github.com/kimusan/Tachyon/releases/latest) and install it:
+```sh
+dpkg -i tachyon-*.deb
 ```
-deb [signed-by=/usr/share/keyrings/tachyon.gpg] https://snappymail.eu/repository/deb ./
-```
-4. `apt update`
-5. `apt install tachyon`
 
 Information is also available at https://github.com/kimusan/Tachyon/issues/185
 
@@ -163,7 +167,7 @@ Information is also available at https://github.com/kimusan/Tachyon/issues/185
 https://www.cloudron.io/store/eu.tachyon.cloudronapp.html
 
 ## cPanel
-1. Download `tachyon-*-cpanel.tar.gz` from https://github.com/kimusan/Tachyon/releases/latest or https://snappymail.eu/repository/
+1. Download `tachyon-*-cpanel.tar.gz` from https://github.com/kimusan/Tachyon/releases/latest
 2. Extract file
 3. Upload the content to your server root (`/`)
 4. Open a webmail account from WHM and choose Tachyon

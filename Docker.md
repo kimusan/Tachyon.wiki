@@ -1,21 +1,13 @@
 ## Installation
 
-Check Docker Hub for current image name and tags.
-
-`docker pull kimusan/tachyon:latest`
-
-https://github.com/kimusan/Tachyon/pkgs/container/tachyon
+Pull the image from GitHub Container Registry:
 
 `docker pull ghcr.io/kimusan/tachyon:latest`
 
-This version uses https://github.com/docker-mailserver/docker-mailserver
+Image packages page: https://github.com/kimusan/Tachyon/pkgs/container/tachyon
 
-Other docker examples are here:
+Docker Compose examples are here:
 https://github.com/kimusan/Tachyon/tree/master/examples/docker
-
-Also read:
-- https://github.com/kimusan/Tachyon/issues/44
-- https://github.com/kimusan/Tachyon/issues/965
 
 ## Persistent data
 The volume is located at `/var/lib/tachyon`.

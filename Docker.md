@@ -4,6 +4,8 @@ Pull the image from GitHub Container Registry:
 
 `docker pull ghcr.io/kimusan/tachyon:latest`
 
+Image packages page: https://github.com/kimusan/Tachyon/pkgs/container/tachyon
+
 Docker Compose examples are here:
 https://github.com/kimusan/Tachyon/tree/master/examples/docker
 

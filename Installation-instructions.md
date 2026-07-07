@@ -179,6 +179,15 @@ Data will be stored at:
 
 https://github.com/kimusan/Tachyon/issues/697
 
+## CyberPanel
+
+An install script is available at `integrations/cyberpanel/install.php` in the repository.
+
+1. Install Tachyon files to `/usr/local/CyberCP/public/tachyon`
+2. Run `php integrations/cyberpanel/install.php` as root to configure the data folder and enable required plugins
+
+Data will be stored at `/usr/local/lscp/cyberpanel/tachyon/data/`.
+
 ## FreeBSD
 
 https://www.freshports.org/mail/tachyon/
@@ -194,6 +203,10 @@ Information how to install the Nextcloud App for Tachyon can be found here https
 
 The app itself can also be found in the Nextcloud App Directory at https://apps.nextcloud.com/apps/tachyon.
 
+## OwnCloud
+
+Information how to install the OwnCloud App for Tachyon can be found here https://github.com/kimusan/Tachyon/blob/master/integrations/owncloud/tachyon/README.md.
+
 ## NixOS
 https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/ta/tachyon
 
@@ -204,6 +217,10 @@ https://github.com/YunoHost-Apps/tachyon_ynh
 ## QNAP
 
 https://www.myqnap.org/?s=Tachyon&post_type=product
+
+## Virtualmin
+
+An install script is available at `integrations/virtualmin/tachyon.pl` in the repository. Copy it to your Virtualmin scripts directory to make Tachyon available as an installable script in the Virtualmin web interface.
 
 # Webserver configuration
 ## Nginx

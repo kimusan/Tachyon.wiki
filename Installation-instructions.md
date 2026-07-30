@@ -260,7 +260,7 @@ server {
 
 	###
 	# Security headers
-	add_header Strict-Transport-Security "max-age=15768000; includeSubDomains; preload;" always;
+	add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;
 	add_header X-Content-Type-Options "nosniff" always;
 	add_header X-XSS-Protection "1; mode=block" always;
 	add_header X-Robots-Tag "none" always;
@@ -313,7 +313,7 @@ server {
 
 }
 ```
-
+**Note** if you use the preload setting in your Strict-Transport-Security, you need to support the domain to https://hstspreload.org/ (read the page carefully as it can lock out the page several month)
 ## Apache + PHP-FPM
 ```
 Listen 2096

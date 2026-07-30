@@ -160,7 +160,6 @@ Download the `.deb` package from the [releases page](https://github.com/kimusan/
 dpkg -i tachyon-*.deb
 ```
 
-Information is also available at https://github.com/kimusan/Tachyon/issues/185
 
 ## Cloudron
 

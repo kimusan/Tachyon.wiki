@@ -128,7 +128,7 @@ For domain name files, the .INI file format has been upgraded to JSON, but compa
 7. Install each Tachyon replacement plugin for the plugins you noted in step (2)
 
 
-[Reference Issue](https://github.com/kimusan/Tachyon/issues/271)
+
 
 # Migration/Upgrade from SnappyMail
 
@@ -189,12 +189,11 @@ Data will be stored at `/usr/local/lscp/cyberpanel/tachyon/data/`.
 
 ## FreeBSD
 
-https://www.freshports.org/mail/tachyon/
+TODO
 
 ## HestiaCP
 
-Integrated at https://github.com/hestiacp/hestiacp/pull/3590
-Should become available in v1.8
+See installation script at https://github.com/kimusan/Tachyon/tree/master/integrations/hestiacp
 
 ## Nextcloud
 
@@ -207,15 +206,15 @@ The app itself can also be found in the Nextcloud App Directory at https://apps.
 Information how to install the OwnCloud App for Tachyon can be found here https://github.com/kimusan/Tachyon/blob/master/integrations/owncloud/tachyon/README.md.
 
 ## NixOS
-https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/ta/tachyon
+TODO
 
 ## YunoHost
 
-https://github.com/YunoHost-Apps/tachyon_ynh
+https://github.com/YunoHost-Apps/tachyon_ynh (Coming Soon)
 
 ## QNAP
 
-https://www.myqnap.org/?s=Tachyon&post_type=product
+https://www.myqnap.org/?s=Tachyon&post_type=product (coming soon)
 
 ## Virtualmin
 

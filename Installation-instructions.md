@@ -177,7 +177,6 @@ Data will be stored at:
 * `/home/<username>/logs/tachyon` contains logs (when active)
 * `/home/<username>/tmp/tachyon` contains the cache
 
-https://github.com/kimusan/Tachyon/issues/697
 
 ## CyberPanel
 

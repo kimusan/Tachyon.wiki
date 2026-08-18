@@ -4,6 +4,8 @@ _This project is a fork of RainLoop and aims to apply hardening, modernization a
 
 For a detailed overview on installing Tachyon, please see the [installation instructions](https://github.com/kimusan/Tachyon/wiki/Installation-instructions).
 
+Tachyon is also available as a **Nextcloud app** on the [Nextcloud App Store](https://apps.nextcloud.com/apps/tachyon).
+
 # Development
 
 To learn how to contribute code to Tachyon, please see the [contributing instructions](https://github.com/kimusan/Tachyon/blob/master/CONTRIBUTING.md).

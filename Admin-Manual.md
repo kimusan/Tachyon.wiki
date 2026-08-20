@@ -40,13 +40,13 @@ Also, if your admin password is too weak, a warning will be displayed. You can c
 ## Menu "Domains"
 When a user logs in with the username `firstname@domain.tld`, then Tachyon should know how to connect to the IMAP & SMTP server of domain.tld. In the "Domains" section you can setup this IMAP/SMTP/SIEVE settings to use for different domains.
 
-![grafik](https://user-images.githubusercontent.com/116441962/209198978-3f005f04-65eb-4096-9512-a99dd977cebb.png)
+![grafik](https://raw.githubusercontent.com/wiki/kimusan/Tachyon/images/admin-manual-1.png)
 
 After opening this menu you will see a list of already configured domains and aliases. By clicking on the name of one entry you can open the configuration dialog for this domain. Beside the name of the domain you have also a garbage can symbol to delete a complete domain entry and a checkbox to disable domain settings temporarily. \
 If you don't have any domain configured yet, you can click on `+ Add Domain` to create a new domain configuration.
 
 ### Add Domain
-![grafik](https://user-images.githubusercontent.com/63400209/236821377-2d30ceb8-5b27-4e63-9161-e7a61cb40b88.png)
+![grafik](https://raw.githubusercontent.com/wiki/kimusan/Tachyon/images/admin-manual-2.png)
 
 In this dialog you first need to insert into the `Name` input box the domain-part of the mail addresses you're going to use for logging in at Tachyon. Inserting `example.com` here will allow every user with a mail address at `example.com` to check his mails (you can limit the list of allowed users afterwards).
 
@@ -102,7 +102,7 @@ Simply insert a space delimited list of local parts of the email addresses you w
 After creating a domain you can add aliases for this domain configuration. This enables the users of Tachyon to login with multiple mail addresses (the "main domain" and the alias). If you own two domains that share the same IMAP and SMTP configuration you don't need to reinsert the whole information twice.
 The button `add alias` opens the following dialog:
 
-![grafik](https://user-images.githubusercontent.com/63400209/236819902-96f677fb-f5e9-4d87-8cf9-158e98f0a47b.png)
+![grafik](https://raw.githubusercontent.com/wiki/kimusan/Tachyon/images/admin-manual-3.png)
 
 | Name of setting | Description |
 |---        |---          |
@@ -140,7 +140,7 @@ In this menu you can change some texts shown on the user interface.
 
 ## Menu "Contacts"
 With Tachyon your users can manage their contacts in an address book accessible by the symbol beside the "New message" button. \
-![grafik](https://user-images.githubusercontent.com/116441962/209465428-eec613ea-d628-4113-ba76-e12116364af5.png)
+![grafik](https://raw.githubusercontent.com/wiki/kimusan/Tachyon/images/admin-manual-4.png)
 
 💡 The prerequisite to use the address book functionality of Tachyon is that on your server is installed a database driver (PDO extension) for one of the following databases:
 - MySQL

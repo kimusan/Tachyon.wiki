@@ -101,5 +101,5 @@ Your plugin can use the function `addJs` ([definition](https://github.com/kimusa
 
 ### Modify the UI of Tachyon at runtime
 Tachyon uses [templates](https://github.com/kimusan/Tachyon/tree/master/tachyon/v/3.0.12/app/templates) to define how for example the `SystemDropDown` menu (see image below) has to look like. \
-![grafik](https://user-images.githubusercontent.com/116441962/208305562-c24c2c3f-5d4e-44b3-9676-6799dfcff801.png) \
+![grafik](https://raw.githubusercontent.com/wiki/kimusan/Tachyon/images/developer-documentation-1.png) \
 If your plugin needs to modify something inside this templates (for example add an additional button to the UI or modify the list of available functions inside the `SystemDropDown`) you can add JavaScript code to your plugin that modifies this template in the right moment. Detailed information on this topic can be found here: https://github.com/kimusan/Tachyon/issues/733#issuecomment-1333725216.

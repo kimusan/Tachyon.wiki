@@ -65,9 +65,9 @@ For App Passwords, read: https://support.google.com/mail/answer/185833
 v3.0.12+ supports Gmail OAuth2 as extension:
 1. Go to https://console.cloud.google.com/apis/dashboard
 2. Create a project
- ![create](https://github.com/the-djmaze/snappymail/assets/3752035/696a12a2-88e7-4878-834d-409f9f5df5d6)
+ ![create](https://raw.githubusercontent.com/wiki/kimusan/Tachyon/images/faq-1.png)
 3. Create OAuth credentials 
- ![credentials](https://github.com/the-djmaze/snappymail/assets/3752035/bbf30618-fc0d-46b0-bb02-8f72bb65eb77)
- ![credentials-clients](https://github.com/the-djmaze/snappymail/assets/3752035/604f214c-e53d-4bf3-97b3-f0824f35d5e0)
+ ![credentials](https://raw.githubusercontent.com/wiki/kimusan/Tachyon/images/faq-2.png)
+ ![credentials-clients](https://raw.githubusercontent.com/wiki/kimusan/Tachyon/images/faq-3.png)
 4. Setup the credentials in the Tachyon extension
- ![afbeelding](https://github.com/the-djmaze/snappymail/assets/3752035/292f7e27-2110-42d5-a4d0-9ab7a90c59fa)
+ ![afbeelding](https://raw.githubusercontent.com/wiki/kimusan/Tachyon/images/faq-4.png)

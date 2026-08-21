@@ -1,4 +1,18 @@
-_This project is a fork of RainLoop and aims to apply hardening, modernization and a more lightweight experience._
+Tachyon is a fast, modern and secure web based email client. It is written in PHP with a JavaScript frontend, speaks IMAP and SMTP, and is built to stay small and to keep your users' data to itself.
+
+It is a fork of [SnappyMail](https://github.com/the-djmaze/snappymail), which itself forked [RainLoop Webmail](https://github.com/RainLoop/rainloop-webmail). Existing SnappyMail installations upgrade in place: the data directory and the configuration are unchanged, and plugins written against the `RainLoop\` or `SnappyMail\` namespaces keep working through compatibility shims.
+
+What it gives you:
+
+* IMAP and SMTP only, no POP3, with support for the modern IMAP extensions your server offers. See [IMAP capabilities](https://github.com/kimusan/Tachyon/wiki/IMAP-capabilities)
+* End to end encryption with OpenPGP in the browser, GnuPG on the server, and S/MIME
+* Contacts with CardDAV synchronisation and contact groups
+* A [Sieve](https://github.com/kimusan/Tachyon/wiki/Filters---Sieve) filter editor for server side rules
+* Themes, including a light and dark mode
+* Runs standalone, or as a [Nextcloud app](https://apps.nextcloud.com/apps/tachyon)
+* No trackers, no third party calls, no phoning home
+
+Requires PHP 8.2 or newer with the mbstring extension.
 
 # Installation
 
@@ -6,13 +20,27 @@ For a detailed overview on installing Tachyon, please see the [installation inst
 
 Tachyon is also available as a **Nextcloud app** on the [Nextcloud App Store](https://apps.nextcloud.com/apps/tachyon).
 
+Administrators should also read the [admin manual](https://github.com/kimusan/Tachyon/wiki/Admin-Manual), which documents every setting.
+
 # Development
 
 To learn how to contribute code to Tachyon, please see the [contributing instructions](https://github.com/kimusan/Tachyon/blob/master/CONTRIBUTING.md).
 
-# Changes
+# What Tachyon adds
 
-_This fork implements the following changes in comparison to upstream:_
+_Changes made since the fork from SnappyMail:_
+
+* **Contact groups**, using the standard vCard `CATEGORIES` field, so they survive a CardDAV round trip. Contacts can be filtered by group, and typing a group name while composing inserts a chip that expands to its members only when the mail is sent
+* **Subfolder search**, searching a whole folder subtree at once. Uses IMAP MULTISEARCH where the server has it, and otherwise falls back to searching each folder in turn. Results are grouped by folder
+* **Dracula theme**, with the Alucard light variant and a dark/light toggle that applies without reloading the page
+* **Nextcloud integration brought up to date**, supporting Nextcloud 26 through 34, published on the Nextcloud App Store, and migrating an existing SnappyMail install in place
+* **S/MIME signing fixed** for identities whose private key is not passphrase protected
+* **Backup and restore** produce ordinary ZIP files and download directly rather than through base64 in JSON
+* **PHP 8.2 as the baseline**, with the Nextcloud integration modernised to match
+
+# Inherited from SnappyMail
+
+_These changes came from SnappyMail and set it apart from RainLoop, and Tachyon keeps them:_
 
 * **Privacy/GDPR friendly** (removed Sentry, Gravatar, Facebook, Google, Twitter, DropBox, OwnCloud and X-Mailer links/inclusion)
 * **More secure admin hashing algorithm** (uses password_hash/password_verify)
@@ -25,7 +53,6 @@ _This fork implements the following changes in comparison to upstream:_
   * No user-agent detection (use device width)
   * Split Admin specific JavaScript code from User code
 * **More modern PHP approach:**
-  * Requires PHP 8.2+ with the mbstring extension
   * Replaced pclZip with PharData and ZipArchive
   * Prefer the yaml extension, fallback to the old Spyc
 * **Removed features/functionality:**
@@ -53,54 +80,43 @@ This fork uses downsized/simplified versions of scripts and has no support for I
 * Removed momentjs (use Intl)
 * Removed opentip (use CSS)
 
-RainLoop 1.15 vs Tachyon
+## Size comparison
 
-|js/*           	|RainLoop 	|Tachyon   	|
-|---------------	|--------:	|--------:	|
-|admin.js        	|2.170.153	|   80.366	|
-|app.js          	|4.207.787	|  408.484	|
-|boot.js         	|  868.735	|    4.142	|
-|libs.js         	|  658.812	|  192.289	|
-|sieve.js         	|        0	|   85.085	|
-|polyfills.js    	|  334.608	|        0	|
-|serviceworker.js	|        0	|      285	|
-|TOTAL           	|8.240.095	|  770.651	|
+Bytes, measured on Tachyon 3.2.5. The RainLoop column is version 1.15 for reference.
 
-|js/min/*       	|RainLoop 	|Tachyon   	|RL gzip	|T gzip	|RL brotli	|T brotli	|
-|---------------	|--------:	|--------:	|------:	|------:	|--------:	|--------:	|
-|admin.min.js    	|  256.831	|   39.283	| 73.606	| 13.181	| 60.877  	| 11.803	|
-|app.min.js      	|  515.367	|  186.270	|139.456	| 63.111	|110.485  	| 54.218	|
-|boot.min.js     	|   84.659	|    2.084	| 26.998	|  1.202	| 23.643  	|  1.003	|
-|libs.min.js     	|  584.772	|   93.758	|180.901	| 34.878	|155.182  	| 31.291	|
-|sieve.min.js     	|        0	|   41.316	|      0	| 10.364	|      0  	|  9.352	|
-|polyfills.min.js	|   32.837	|        0	| 11.406	|      0	| 10.175  	|      0	|
-|TOTAL user      	|1.217.635	|  282.112	|358.761	| 99.191	|299.485  	| 86.512	|
-|TOTAL user+sieve	|1.217.635	|  323.428	|358.761	|109.555	|299.485  	| 95.864	|
-|TOTAL admin     	|  959.099	|  135.125	|292.911	| 49.261	|249.877  	| 44.097	|
+### JavaScript
 
-For a user it is around 70% smaller and faster than traditional RainLoop.
+| File | RainLoop | Tachyon | Tachyon min | min + gzip | min + brotli |
+|---|---:|---:|---:|---:|---:|
+| `admin.js` | 2.170.153 | 85.668 | 42.127 | 14.123 | 12.672 |
+| `app.js` | 4.207.787 | 465.225 | 209.727 | 71.016 | 60.384 |
+| `boot.js` | 868.735 | 4.477 | 2.273 | 1.283 | 1.089 |
+| `libs.js` | 658.812 | 233.546 | 110.179 | 39.335 | 35.098 |
+| `sieve.js` | 0 | 91.415 | 45.377 | 11.103 | 9.906 |
+| `serviceworker.js` | 0 | 285 | 223 | 171 | 130 |
+| `polyfills.js` | 334.608 | 0 | 0 | 0 | 0 |
 
+What a user actually downloads is `boot`, `libs` and `app`, so roughly 322 KB minified, or about 112 KB over gzip. The equivalent in RainLoop 1.15 was around 1.2 MB minified. The Sieve editor is only loaded when the filters screen is opened.
 
+### CSS
 
-|css/*       	|RainLoop	|Tachyon   	|RL gzip	|T gzip	|T brotli	|
-|------------	|-------:	|------:	|------:	|------:	|--------:	|
-|app.css     	| 340.331	| 84.484	| 46.946	| 17.627	| 15.110	|
-|app.min.css 	| 274.947	| 67.910	| 39.647	| 15.541	| 13.547	|
-|boot.css    	|       	|  1.326	|       	|    664	|    545	|
-|boot.min.css	|       	|  1.071	|       	|    590	|    474	|
-|admin.css    	|       	| 30.641	|       	|  7.028	|  6.111	|
-|admin.min.css	|       	| 24.742	|       	|  6.352	|  5.599	|
-
+| File | RainLoop | Tachyon | Tachyon min | min + gzip | min + brotli |
+|---|---:|---:|---:|---:|---:|
+| `app.css` | 340.331 | 85.933 | 68.997 | 15.788 | 13.782 |
+| `boot.css` | | 2.427 | 2.137 | 899 | 785 |
+| `admin.css` | | 31.071 | 25.127 | 6.405 | 5.659 |
 
 ## Replaced CKEditor with Squire
-The [Squire](https://github.com/kimusan/Squire/tree/tachyon) implementation is not 100% compatible yet, but it shows the massive overhead of CKEditor.
 
-Still TODO:
+The [Squire](https://github.com/kimusan/Squire/tree/tachyon) implementation shows the overhead CKEditor carried.
 
-* support for tables (really needed?!?)
-* support BIDI (really needed?!?)
+| | normal | min | min gzip |
+|---|---:|---:|---:|
+| squire | 115.520 | 52.360 | 15.998 |
+| ckeditor | ? | 520.035 | 155.916 |
 
-|       	| normal	| min    	| gzip  	| min gzip	|
-|--------	|-------:	|-------:	|------:	|--------:	|
-|squire  	| 122.321	|  41.906	| 31.867	|   14.330	|
-|ckeditor	|       ?	| 520.035	|      ?	|  155.916	|
+Bidirectional text is supported, through the left to right and right to left buttons in the editor toolbar.
+
+Still missing:
+
+* Table support. The editor cannot create or edit tables, so a table pasted into a message can be sent but not modified

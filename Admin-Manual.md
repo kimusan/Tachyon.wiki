@@ -151,6 +151,9 @@ With Tachyon your users can manage their contacts in an address book accessible 
 |---              |---          |
 | Enable contacts | Enables or disables the address book functionality for the users |
 | Allow contacts sync (with external CardDAV server) | When active, the Tachyon user can setup a connection to an external CardDAV server inside his personal settings. Tachyon will then synchronize the Tachyon address book of the user with the address book on the CardDAV server (therefore the contacts from the external server will be imported into the local address book of Tachyon). |
+| Suggestions limit | How many address suggestions are offered while composing. |
+| Maximum recipients from a selection | A user can select contacts in the address book and open a message addressed to all of them. Above this many, Tachyon refuses and asks them to narrow the selection, rather than building an unusable recipient list. Default 100. |
+| Recommend Bcc above this many recipients | Putting a crowd in `To` hands every address to every recipient. Past this number Tachyon offers to use `Bcc` instead. It is a question, not a rule, since a large `To` is legitimate for a team. Default 20. |
 
 ### Storage configuration
 
@@ -246,6 +249,37 @@ The contacts backend and address suggestions.
 | `mysql_ssl_ciphers` | *empty* | see [Menu Contacts](#menu-contacts) | HIGH |
 | `sqlite_global` | `Off` | see [Menu Contacts](#menu-contacts) | Use one shared SQLite database for everyone instead of one per user. |
 | `suggestions_limit` | `20` | see [Menu Contacts](#menu-contacts) | Maximum number of address suggestions offered while composing. |
+| `compose_recipients_limit` | `100` | see [Menu Contacts](#menu-contacts) | Most recipients a single selection may open a compose window with. |
+| `bcc_recommend_limit` | `20` | see [Menu Contacts](#menu-contacts) | Above this many recipients, offer to put them in Bcc so addresses stay private. |
+
+### Section "calendar"
+The CalDAV calendar. Off by default, and it stores its own data separately from contacts.
+
+There is no Calendar page in the Admin Panel, so these are set here in Config.
+
+| Setting | Default | Description |
+|---|---|---|
+| `enable` | `Off` | Enable the calendar screen and its endpoints. With this off the calendar entry does not appear and the endpoints refuse. |
+| `allow_sync` | `On` | Allow users to connect a CalDAV server from Settings, Calendar. |
+| `sync_interval` | `20` | Minutes between automatic CalDAV synchronisations. |
+| `type` | `sqlite` | Storage backend: `sqlite`, `mysql` or `pgsql`. |
+| `pdo_dsn` | `host=127.0.0.1;port=3306;dbname=tachyon` | PDO connection string, used when the type is not sqlite. |
+| `pdo_user` | `root` | Database user for that connection. |
+| `pdo_password` | *empty* | Database password for that connection. |
+| `mysql_ssl_ca` | *empty* | PEM format certificate. |
+| `mysql_ssl_verify` | `On` | Verify the MySQL server certificate. |
+| `mysql_ssl_ciphers` | *empty* | HIGH |
+| `sqlite_global` | `Off` | Use one shared SQLite database for everyone instead of one per user. |
+| `max_range_days` | `400` | Largest window a single event query may ask for. This bounds how far recurrence expansion can run, so a client cannot ask for a decade at once. |
+| `max_occurrences` | `1000` | Occurrences expanded per recurring event before Tachyon gives up and logs it. Protects against a rule that repeats forever at a short interval. |
+
+The two limits at the end are there because expanding a recurring event is
+unbounded work in principle. A weekly event with no end date has infinitely
+many occurrences, so both the window and the count per event have a ceiling.
+Raising them costs memory and time on every calendar view.
+
+💡 Storage is separate from contacts, so the calendar can use SQLite while
+contacts use MySQL, or the reverse. The tables are created on first use.
 
 ### Section "security"
 Admin credentials, HTTP hardening and the encryption features offered to users.

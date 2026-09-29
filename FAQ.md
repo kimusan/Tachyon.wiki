@@ -51,23 +51,99 @@ Everyone loves it, so we support TOTP.
 Hardware keys are not supported yet, but with WebAuthn this could be possible.
 
 # OAuth2 / OAUTHBEARER
-This login mechanism is used by Gmail, Outlook and some others.
-It is not fully supported by Tachyon due to a few reasons:
+This login mechanism is used by Gmail, Outlook and some others. Three extensions
+provide it: **login-gmail**, **login-o365**, and **login-oauth2** for anything
+else. Each needs a client ID and secret you register with the provider.
+
+From 4.3.0 an *additional* account can use OAuth2 as well, not only the account
+you log in with. Previously a second Gmail account had to fall back to a
+password, which for Gmail means an app password, and an app password means
+switching on 2-step verification to obtain one. See **Adding a second account**
+below.
+
+Caveats worth knowing before you start:
 1. You must register your Tachyon instance (and domain name) at the OAuth provider (try it, and find the horror process)
-2. Access and Refresh tokens expire randomly so there's no clue when operations fail and user must login again
-3. User experience is off as you leave the website to a different one and come back later (hopefully)
+2. Access and refresh tokens expire on the provider's schedule, and a revoked one fails at the next connection rather than at a convenient moment
+3. You leave the site to authorize and come back, which is inherent to OAuth rather than something Tachyon can smooth over
 4. There's no guarantee that the login response contains a valid email address to use
 5. OpenID Connect (OIDC) is better, but not perfect yet.
 
 # Gmail
 For App Passwords, read: https://support.google.com/mail/answer/185833
 
-v3.0.12+ supports Gmail OAuth2 as extension:
+Enable the **login-gmail** extension, then:
 1. Go to https://console.cloud.google.com/apis/dashboard
 2. Create a project
  ![create](https://raw.githubusercontent.com/wiki/kimusan/Tachyon/images/faq-1.png)
 3. Create OAuth credentials 
  ![credentials](https://raw.githubusercontent.com/wiki/kimusan/Tachyon/images/faq-2.png)
  ![credentials-clients](https://raw.githubusercontent.com/wiki/kimusan/Tachyon/images/faq-3.png)
-4. Setup the credentials in the Tachyon extension
+4. Set the authorized redirect URI to `https://YOUR-DOMAIN/?LoginGMail`
+5. Setup the credentials in the Tachyon extension
  ![afbeelding](https://raw.githubusercontent.com/wiki/kimusan/Tachyon/images/faq-4.png)
+
+# Office 365 / Outlook
+
+Enable the **login-o365** extension.
+
+1. Register an application in the Azure portal
+2. Add a client secret
+3. Add the redirect URI. Two forms work, and the **Use "/?LoginO365" redirect URI**
+   setting in the extension picks between them:
+   * `https://YOUR-DOMAIN/LoginO365` (path form, the default)
+   * `https://YOUR-DOMAIN/?LoginO365` (query form)
+4. Grant these API permissions:
+   * `https://outlook.office.com/IMAP.AccessAsUser.All`
+   * `https://outlook.office.com/SMTP.Send`
+   * `openid`, `offline_access`, `email`, `profile`
+5. Put the client ID and secret into the extension's settings
+
+**Tenant** selects which accounts may sign in: `common` for both, `consumers` for
+personal accounts, `organizations` for work and school ones. By default only
+`outlook.com`, `hotmail.com` and `live.com` addresses use OAuth; switch on
+**Allow any domain** for a custom domain on Microsoft 365.
+
+Behind nginx you may need:
+
+```
+location = /LoginO365 {
+    return 302 /?LoginO365&$args;
+}
+```
+
+# Any other provider
+
+Enable the **login-oauth2** extension. It has no provider built in, so it works
+with anything that supports RFC 7628 (XOAUTH2 or OAUTHBEARER on IMAP and SMTP)
+and can report which address was authorized.
+
+| Setting | What it is |
+| --- | --- |
+| Client ID / Client Secret | What you registered with the provider |
+| Authorization endpoint | Where the user is sent to approve |
+| Token endpoint | Where the code is exchanged for tokens |
+| Userinfo endpoint | Queried with the token to learn the authorized address |
+| Scopes | Space separated. Must cover mail access, plus whatever userinfo needs |
+| Email domains | Space separated. Only these addresses use OAuth2; everything else logs in normally. **Leave empty and it applies to every address** |
+
+The redirect URI to register is `https://YOUR-DOMAIN/?LoginOAuth2`.
+
+The userinfo response is read for the first of `email`, `preferred_username`,
+`upn`, `mail` or `username` that looks like an address, so most OIDC providers
+work without further configuration.
+
+# Adding a second account with OAuth2
+
+With the matching extension enabled and configured:
+
+1. **Settings → Accounts → Add account**
+2. Type the address
+3. Press the provider button beside **Add account** rather than Add account itself
+4. Approve at the provider
+
+You are returned to the accounts screen and the account appears. No app password
+is involved, so there is no need to enable 2-step verification to obtain one.
+
+If the button does not appear, the extension is either disabled or has no client
+ID, and for **login-oauth2** the address must fall inside its configured domains.
+

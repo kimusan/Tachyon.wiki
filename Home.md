@@ -65,7 +65,7 @@ _These changes came from SnappyMail and set it apart from RainLoop, and Tachyon 
   * Background video support
   * BackwardCapability (class \Tachyon\Account)
   * ChangePassword (re-implemented as plugin)
-  * OAuth support
+  * OAuth support (re-implemented as extensions, see [FAQ](FAQ#oauth2--oauthbearer))
   * POP3 support (this fork supports only IMAP)
 * **Ongoing removal of old JavaScript code**
 * **Dropped gulp-uglify in favor of gulp-terser**

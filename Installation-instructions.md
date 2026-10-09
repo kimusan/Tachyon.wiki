@@ -99,10 +99,13 @@ define('APP_DATA_FOLDER_PATH', '/var/lib/tachyon/');
 ```
 
 ## GPG verify
-The GPG key to verify a package can be found at several places:
-* https://keyserver.ubuntu.com Hockeypuck OpenPGP keyserver
-https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x1016e47079145542f8ba133548208ba13290f3eb
-* https://github.com/kimusan/Tachyon/blob/master/build/Tachyon.asc
+Release files are signed with the key `2AF6 65D5 2CE2 2BDE FC60 6AD1 DAD0 8242 CFE5 9866` ("Tachyon Repository"). Every release carries it as `tachyon-archive-keyring.asc`, and each signed file has a `.asc` signature next to it:
+```sh
+curl -fLO https://github.com/kimusan/Tachyon/releases/latest/download/tachyon-archive-keyring.asc
+gpg --show-keys tachyon-archive-keyring.asc
+gpg --import tachyon-archive-keyring.asc
+gpg --verify tachyon-4.4.1.tar.gz.asc tachyon-4.4.1.tar.gz
+```
 
 # Upgrade
 To upgrade the installation, you simply need to upload files from the new package overwriting existing files. Directory structure is organized to have each new version installed to a different directory. Only a few files will be actually overwritten (/index.php and /data/VERSION).
@@ -155,10 +158,41 @@ https://aur.archlinux.org/packages/tachyon
 
 ## Debian / Devuan
 
-Download the `.deb` package from the [releases page](https://github.com/kimusan/Tachyon/releases/latest) and install it:
+The package installs Tachyon into `/usr/share/tachyon` and keeps its data in `/var/lib/tachyon`. It does not configure a web server: point the document root at `/usr/share/tachyon` and pass PHP to PHP-FPM, see [Webserver configuration](#webserver-configuration), then [open the admin page](#now-access-the-admin-page).
+
+### apt repository
+
+Every release carries a small signed apt repository. An apt source pointing at the latest release receives new versions with the rest of the system:
 ```sh
-dpkg -i tachyon-*.deb
+sudo install -d -m 0755 /etc/apt/keyrings
+sudo curl -fsSLo /etc/apt/keyrings/tachyon-archive-keyring.asc https://github.com/kimusan/Tachyon/releases/latest/download/tachyon-archive-keyring.asc
+echo "deb [signed-by=/etc/apt/keyrings/tachyon-archive-keyring.asc] https://github.com/kimusan/Tachyon/releases/latest/download/ ./" | sudo tee /etc/apt/sources.list.d/tachyon.list
+sudo apt update
+sudo apt install tachyon
 ```
+
+`gpg --show-keys /etc/apt/keyrings/tachyon-archive-keyring.asc` shows the fingerprint, see [GPG verify](#gpg-verify).
+
+Only the newest release is offered, and pre-releases never are. When a new version adds a dependency, `apt-get upgrade` holds it back; `apt upgrade` or `apt-get dist-upgrade` installs it.
+
+### Single package
+
+The newest package is always at the same URL:
+```sh
+curl -fLO https://github.com/kimusan/Tachyon/releases/latest/download/tachyon_latest_all.deb
+sudo apt install ./tachyon_latest_all.deb
+```
+
+A specific version, checked against its signature first (see [GPG verify](#gpg-verify) for the key):
+```sh
+V=4.4.1
+curl -fLO https://github.com/kimusan/Tachyon/releases/download/v$V/tachyon_$V-1_all.deb
+curl -fLO https://github.com/kimusan/Tachyon/releases/download/v$V/tachyon_$V-1_all.deb.asc
+gpg --verify tachyon_$V-1_all.deb.asc tachyon_$V-1_all.deb
+sudo apt install ./tachyon_$V-1_all.deb
+```
+
+A package installed this way is not upgraded by apt; repeat the steps for a new version.
 
 
 ## Cloudron

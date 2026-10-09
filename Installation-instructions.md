@@ -194,6 +194,17 @@ sudo apt install ./tachyon_$V-1_all.deb
 
 A package installed this way is not upgraded by apt; repeat the steps for a new version.
 
+### Own apt repository
+
+Releases also carry a `tachyon_<version>-1_all.changes` file, clearsigned with the release key, for importing the package into an apt repository tool such as reprepro or aptly:
+```sh
+V=4.4.2
+curl -fLO https://github.com/kimusan/Tachyon/releases/download/v$V/tachyon_$V-1_all.changes
+curl -fLO https://github.com/kimusan/Tachyon/releases/download/v$V/tachyon_$V-1_all.deb
+gpg --verify tachyon_$V-1_all.changes
+```
+See [GPG verify](#gpg-verify) for the key. The `.changes` carries the checksums of the `.deb` beside it, so a tool that imports it verifies the package as part of the import.
+
 
 ## Cloudron
 

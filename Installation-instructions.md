@@ -104,7 +104,7 @@ Release files are signed with the key `2AF6 65D5 2CE2 2BDE FC60 6AD1 DAD0 8242 C
 curl -fLO https://github.com/kimusan/Tachyon/releases/latest/download/tachyon-archive-keyring.asc
 gpg --show-keys tachyon-archive-keyring.asc
 gpg --import tachyon-archive-keyring.asc
-gpg --verify tachyon-4.4.1.tar.gz.asc tachyon-4.4.1.tar.gz
+gpg --verify tachyon-4.4.3.tar.gz.asc tachyon-4.4.3.tar.gz
 ```
 
 # Upgrade
@@ -162,13 +162,19 @@ The package installs Tachyon into `/usr/share/tachyon` and keeps its data in `/v
 
 ### apt repository
 
+> The package was named `tachyon` up to 4.4.2. Debian already has a package of that
+> name, an unrelated ray tracer, so from 4.4.3 it is `tachyon-webmail`. If you
+> installed the old one, `sudo apt remove tachyon` then install `tachyon-webmail`:
+> removal leaves `/var/lib/tachyon` alone, so your configuration and accounts
+> survive.
+
 Every release carries a small signed apt repository. An apt source pointing at the latest release receives new versions with the rest of the system:
 ```sh
 sudo install -d -m 0755 /etc/apt/keyrings
 sudo curl -fsSLo /etc/apt/keyrings/tachyon-archive-keyring.asc https://github.com/kimusan/Tachyon/releases/latest/download/tachyon-archive-keyring.asc
 echo "deb [signed-by=/etc/apt/keyrings/tachyon-archive-keyring.asc] https://github.com/kimusan/Tachyon/releases/latest/download/ ./" | sudo tee /etc/apt/sources.list.d/tachyon.list
 sudo apt update
-sudo apt install tachyon
+sudo apt install tachyon-webmail
 ```
 
 `gpg --show-keys /etc/apt/keyrings/tachyon-archive-keyring.asc` shows the fingerprint, see [GPG verify](#gpg-verify).
@@ -179,29 +185,29 @@ Only the newest release is offered, and pre-releases never are. When a new versi
 
 The newest package is always at the same URL:
 ```sh
-curl -fLO https://github.com/kimusan/Tachyon/releases/latest/download/tachyon_latest_all.deb
-sudo apt install ./tachyon_latest_all.deb
+curl -fLO https://github.com/kimusan/Tachyon/releases/latest/download/tachyon-webmail_latest_all.deb
+sudo apt install ./tachyon-webmail_latest_all.deb
 ```
 
 A specific version, checked against its signature first (see [GPG verify](#gpg-verify) for the key):
 ```sh
-V=4.4.1
-curl -fLO https://github.com/kimusan/Tachyon/releases/download/v$V/tachyon_$V-1_all.deb
-curl -fLO https://github.com/kimusan/Tachyon/releases/download/v$V/tachyon_$V-1_all.deb.asc
-gpg --verify tachyon_$V-1_all.deb.asc tachyon_$V-1_all.deb
-sudo apt install ./tachyon_$V-1_all.deb
+V=4.4.3
+curl -fLO https://github.com/kimusan/Tachyon/releases/download/v$V/tachyon-webmail_$V-1_all.deb
+curl -fLO https://github.com/kimusan/Tachyon/releases/download/v$V/tachyon-webmail_$V-1_all.deb.asc
+gpg --verify tachyon-webmail_$V-1_all.deb.asc tachyon-webmail_$V-1_all.deb
+sudo apt install ./tachyon-webmail_$V-1_all.deb
 ```
 
 A package installed this way is not upgraded by apt; repeat the steps for a new version.
 
 ### Own apt repository
 
-Releases also carry a `tachyon_<version>-1_all.changes` file, clearsigned with the release key, for importing the package into an apt repository tool such as reprepro or aptly:
+Releases also carry a `tachyon-webmail_<version>-1_all.changes` file, clearsigned with the release key, for importing the package into an apt repository tool such as reprepro or aptly:
 ```sh
-V=4.4.2
-curl -fLO https://github.com/kimusan/Tachyon/releases/download/v$V/tachyon_$V-1_all.changes
-curl -fLO https://github.com/kimusan/Tachyon/releases/download/v$V/tachyon_$V-1_all.deb
-gpg --verify tachyon_$V-1_all.changes
+V=4.4.3
+curl -fLO https://github.com/kimusan/Tachyon/releases/download/v$V/tachyon-webmail_$V-1_all.changes
+curl -fLO https://github.com/kimusan/Tachyon/releases/download/v$V/tachyon-webmail_$V-1_all.deb
+gpg --verify tachyon-webmail_$V-1_all.changes
 ```
 See [GPG verify](#gpg-verify) for the key. The `.changes` carries the checksums of the `.deb` beside it, so a tool that imports it verifies the package as part of the import.
 

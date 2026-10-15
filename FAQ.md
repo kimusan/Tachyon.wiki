@@ -39,6 +39,26 @@ If `/tachyon/v/x.x.x/` exists, open `/index.php` and check the value of `APP_VER
 When they are the same, your PHP OPcache does not reload the files and has the old file in cache and uses that.
 Reload your PHP-FPM or FastCGI to get this solved.
 
+# [111] CryptKeyError, and Contacts or Calendar have disappeared
+
+The Contacts button is gone, address autocompletion does nothing, a contact cannot be saved, or the calendar is missing. With [logging](#how-do-i-enable-logging) on at `level = 5` the log says:
+
+```
+AddressBook[ERROR]: CryptKeyError[111]
+```
+
+Each user has a key file at `…/data/_data_/_default_/storage/<domain>/<user>/.cryptkey`, sealed with that user's mail password. Tachyon uses it to encrypt the things it stores on your behalf, so when it cannot be opened every feature that depends on it switches itself off. Nothing says so in the interface, which is why the log is the only place this shows up.
+
+Two things make it unreadable.
+
+**The mail password changed outside Tachyon.** Changing it through Tachyon reseals the key with the new password. Changing it on the mail server, or through another panel, does not, and the old seal cannot be opened afterwards.
+
+**The installation predates 4.4.0.** On hosts with neither the sodium extension nor a usable OpenSSL cipher, the key was sealed with XXTEA. 4.4.0 closed a hole where such a token could be forged by anyone, because the salt stored inside it was the entire key and the server secret never took part. The repair changed how that key is derived, so a key written before 4.4.0 cannot be read after it. There is no way to recover one without reopening the hole.
+
+**The fix** in both cases is to delete that user's `.cryptkey` and log in again. A fresh one is written at the next login. It is per user, so only the affected account needs it.
+
+What you lose is whatever was encrypted with the old key: a stored CardDAV or CalDAV password and any OAuth token have to be entered again. Your contacts and calendar entries themselves are not encrypted with this key and are untouched, which is why the address book comes back in full once the key is replaced.
+
 # Nextcloud "App with id tachyon has invalid signature"
 Sometimes a new version of the release is uploaded due to "built release" mistakes.<br>
 But apps.nextcloud.com doesn't allow you to do anything (remove, revoke, special version numbers, etc.).<br>

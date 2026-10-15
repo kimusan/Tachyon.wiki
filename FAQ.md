@@ -106,17 +106,33 @@ Enable the **login-gmail** extension, then:
 
 Enable the **login-o365** extension.
 
-1. Register an application in the Azure portal
-2. Add a client secret
-3. Add the redirect URI. Two forms work, and the **Use "/?LoginO365" redirect URI**
-   setting in the extension picks between them:
+This is one registration for the whole instance, done once by whoever runs the
+server, not something each user has to do. Everyone who signs in afterwards uses
+the client ID and secret from the extension's settings.
+
+1. Register an application in the Azure portal. Registering outside a directory
+   is no longer possible, so you need a tenant. A free Azure account comes with
+   Entra ID Free and is enough; neither a paid subscription nor the Microsoft 365
+   Developer Programme is required. Signing up does ask for a card to verify
+   identity, with nothing to pay.
+2. Under **Supported account types**, include personal Microsoft accounts. An
+   `outlook.com`, `hotmail.com` or `live.com` mailbox cannot sign in to a
+   registration that admits only organizational accounts.
+3. Add a client secret
+4. Add the redirect URI. The **Use "/?LoginO365" redirect URI** setting in the
+   extension picks the form, and the two are **not** interchangeable:
    * `https://YOUR-DOMAIN/LoginO365` (path form, the default)
    * `https://YOUR-DOMAIN/?LoginO365` (query form)
-4. Grant these API permissions:
+
+   Microsoft permits a query parameter in a redirect URI only for registrations
+   that sign in work or school accounts, so if yours admits personal accounts,
+   leave that setting off and register the path form. See
+   [query parameter support in redirect URIs](https://learn.microsoft.com/en-us/entra/identity-platform/reply-url#query-parameter-support-in-redirect-uris).
+5. Grant these API permissions:
    * `https://outlook.office.com/IMAP.AccessAsUser.All`
    * `https://outlook.office.com/SMTP.Send`
    * `openid`, `offline_access`, `email`, `profile`
-5. Put the client ID and secret into the extension's settings
+6. Put the client ID and secret into the extension's settings
 
 **Tenant** selects which accounts may sign in: `common` for both, `consumers` for
 personal accounts, `organizations` for work and school ones. By default only

@@ -9,6 +9,7 @@ What it gives you:
 * Contacts with CardDAV synchronisation and contact groups
 * [Calendar](https://github.com/kimusan/Tachyon/wiki/Calendar) with CalDAV synchronisation
 * A [Sieve](https://github.com/kimusan/Tachyon/wiki/Filters---Sieve) filter editor for server side rules
+* [Searching](https://github.com/kimusan/Tachyon/wiki/Searching) on the server, across subfolders where the server allows it
 * Themes, including a light and dark mode
 * Runs standalone, or as a [Nextcloud app](https://apps.nextcloud.com/apps/tachyon)
 * No trackers, no third party calls, no phoning home

@@ -10,6 +10,7 @@ What it gives you:
 * [Calendar](https://github.com/kimusan/Tachyon/wiki/Calendar) with CalDAV synchronisation
 * A [Sieve](https://github.com/kimusan/Tachyon/wiki/Filters---Sieve) filter editor for server side rules
 * [Searching](https://github.com/kimusan/Tachyon/wiki/Searching) on the server, across subfolders where the server allows it
+* [Tags](https://github.com/kimusan/Tachyon/wiki/Tags) kept on the server as IMAP keywords, including the five Thunderbird labels and its 1 to 5 keys
 * Themes, including a light and dark mode
 * Runs standalone, or as a [Nextcloud app](https://apps.nextcloud.com/apps/tachyon)
 * No trackers, no third party calls, no phoning home

@@ -29,6 +29,7 @@ Also, if your admin password is too weak, a warning will be displayed. You can c
 | Language  | The predefined language of the Tachyon user interface. Users can (if you allow this in the following settings) change this to their preferences. Changing this setting in a second moment will change the interface language of all users that have not modified their language |
 | Language (admin) | The language of the Tachyon admin panel |
 | Theme     | The theme/skin to use when a user opens Tachyon. Users can (if you allow this in the following settings) change this to their preferences. Changing this setting in a second moment will change the interface theme of all users that have not modified their theme |
+| Colour | Shown only for a theme that offers [colour palettes](https://github.com/kimusan/Tachyon/wiki/Custom-Themes#colour-palettes). The palette users get until they pick their own. Changing the theme resets it to that theme's default |
 | Allow language selection on settings screen | Allow the user to choose his preferred interface language inside the settings dialog |
 | Allow theme selection on settings screen | Allow the user to choose his preferred theme inside the settings dialog |
 | Allow background selection on settings screen | Allow the user to choose his preferred background inside the settings dialog. For design and performance reasons, when the width of the screen is less then `1000px`, the background image is not loaded and a color is shown instead |
@@ -212,6 +213,7 @@ General appearance and what users are allowed to add for themselves.
 | `logo_file` | *empty* |  | Filename of the logo shown on the login screen. Written by the upload in Branding, not meant to be typed by hand. |
 | `app_path` | *empty* |  | Base URL path the app is served from. Left empty it is worked out from the request. The Nextcloud integration sets it explicitly. |
 | `theme` | `Tachyon` | see [Menu General](#menu-general) | Theme used by default |
+| `theme_accent` | *empty* | see [Menu General](#menu-general) | Palette of that theme used by default, for a theme that has palettes. Empty is the default the theme declares. |
 | `allow_themes` | `On` | see [Menu General](#menu-general) | Allow theme selection on settings screen |
 | `allow_user_background` | `Off` | see [Menu General](#menu-general) | Let users choose their own background image. |
 | `language` | `en` | see [Menu General](#menu-general) | Language used by default |

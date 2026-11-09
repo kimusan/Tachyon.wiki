@@ -7,7 +7,7 @@ The custom themes should be in `/home/webmail/public_html/themes/`.
 
 In there create a theme folder with file `styles.css`.<br>
 Like: `[root]/themes/[themename]/styles.css`.<br>
-You can copy the content of https://github.com/kimusan/Tachyon/blob/master/tachyon/v/0.0.0/themes/example.css as a start for your custom theme. Or copy from https://github.com/kimusan/Tachyon/blob/master/tachyon/v/0.0.0/themes/Default/styles.css
+You can copy the content of https://github.com/kimusan/Tachyon/blob/master/tachyon/v/0.0.0/themes/example.css as a start for your custom theme. Or copy from https://github.com/kimusan/Tachyon/blob/master/tachyon/v/0.0.0/themes/Snappymail/styles.css, the theme called Default before the next release.
 
 You can also use images like:
 ```css

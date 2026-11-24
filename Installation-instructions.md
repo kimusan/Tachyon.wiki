@@ -260,7 +260,9 @@ TODO
 
 ## YunoHost
 
-https://github.com/YunoHost-Apps/tachyon_ynh (Coming Soon)
+Install Tachyon from the YunoHost app catalog at https://apps.yunohost.org/app/tachyon, or from the admin panel under Applications.
+
+The package is maintained by the YunoHost community at https://github.com/YunoHost-Apps/tachyon_ynh. Report packaging problems there and Tachyon bugs here.
 
 ## QNAP
 

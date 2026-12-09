@@ -25,6 +25,8 @@ Tachyon is also available as a **Nextcloud app** on the [Nextcloud App Store](ht
 
 Administrators should also read the [admin manual](https://github.com/kimusan/Tachyon/wiki/Admin-Manual), which documents every setting.
 
+Plugins from outside the project are listed on the [community plugins](https://github.com/kimusan/Tachyon/wiki/Community-Plugins) page.
+
 # Development
 
 To learn how to contribute code to Tachyon, please see the [contributing instructions](https://github.com/kimusan/Tachyon/blob/master/CONTRIBUTING.md).

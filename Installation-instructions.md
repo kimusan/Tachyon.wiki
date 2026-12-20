@@ -70,7 +70,7 @@ Open the admin UI `https://example.com/?admin` to configure your mail server set
 
 First time login?
 1. Open `/?admin` so that it can create `admin_password.txt`
-2. Login with the user "admin" and the passphrase from the file `data/_data_/_default_/admin_password.txt`.
+2. Login with the user "admin" and the passphrase from the file `data/_data_/_default_/admin_password.txt`. Where the web server can serve the data folder, the file is called `admin_password-<random>.txt` instead, so `ls data/_data_/_default_/admin_password*` finds it.
 3. After login change the username and passphrase at `Admin => Security`
 
 If you have problems to call the admin UI, please try it in private mode of your browser. This way cookies and other cached data of previous installations are ignored.
@@ -80,13 +80,15 @@ If you have problems to call the admin UI, please try it in private mode of your
 
 :heavy_exclamation_mark: Be sure to immediately change the default password!
 
-:heavy_exclamation_mark: after changing the default password the `admin_password.txt` is deleted.
+:heavy_exclamation_mark: after changing the default password the `admin_password.txt` (or `admin_password-<random>.txt`) is deleted.
 ```
 www.yourdomain.com/webmail?admin
 ```
 
 ## Secure `data` folder
-You can move the `data` folder outside public HTTP access for security.
+The `data` folder holds the configuration, logs and every user's stored data. In the zip and tar releases it sits next to `index.php`, and only Apache reading the shipped `.htaccess` files refuses requests for it. nginx, Caddy, lighttpd and Apache with `AllowOverride None` serve it to anyone unless you add a deny rule. Since 4.9.0 the admin panel warns when the folder can be served and the web server has not set `TACHYON_DATA_DENIED`. [SECURITY.md](https://github.com/kimusan/Tachyon/blob/master/SECURITY.md#the-data-folder) has the rules for each web server.
+
+You can also move the `data` folder outside public HTTP access, which is the safest option.
 1. Rename /var/www/webmail/_include.php to /var/www/webmail/include.php
 2. Edit include.php and in there set the new APP_DATA_FOLDER_PATH. Like:
 ```php
@@ -359,6 +361,8 @@ server {
 		include         fastcgi_params;
 		fastcgi_param   SCRIPT_FILENAME    $document_root$fastcgi_script_name;
 		fastcgi_param   SCRIPT_NAME        $fastcgi_script_name;
+		# Tells Tachyon that /data/ is denied above
+		fastcgi_param   TACHYON_DATA_DENIED 1;
 	}
 
 }
